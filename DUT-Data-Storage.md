@@ -33,27 +33,28 @@ the way it is handled is as follows:
   }
   ~~~
 
-* PyDUT is instantiated on the Python side during target loading, meaning that the memory
+* PyDUT is instantiated on the Python side during target loading (as dut.db), meaning that the memory
   associated with it is owned by Python and the Python garbage collector will take care of
   freeing it whenever targets are switched and it goes out of scope.
 * All calls to Rust functions, for example to add a register to the model or to get the
-  current value of a register, must pass in a reference to this DUT object; thereby giving the
+  current value of a register, will be done via this DUT object; thereby giving the
   given Rust function access to the current DUT data.
-* Additionally, some functions may take a 2nd mandatory argument to specify which child block
+* Additionally, some functions may take a mandatory argument to specify which child block
   of the DUT to act on. E.g. adding a register:
 
   ~~~python
-  # Add a 32-bit reg to the DUT top-level, note the presence of `dut.model` as the 1st argument
-  # which is the current instance of PyDUT and `None` as the 2nd argument which means no
+  # Add a 32-bit reg to the DUT top-level, note that this is being called a method of `dut.db`
+  # which is the current instance of PyDUT and `None` as the 1st argument which means no
   # reference to a child node.
-  _origen.dut.add_reg(dut.model, None, "my_reg", 0x0, 32)
+  dut.db.create_reg(None, "my_reg", 0x0, 32)
 
   # Add a similar reg to a child block of the DUT, in this case the block that is instantiated
   # at `dut.adc0`
-  _origen.dut.add_reg(dut.model, "adc0", "my_reg", 0x0, 32)
+  dut.db.create_reg("adc0", "my_reg", 0x0, 32)
   ~~~
 
-* Higher level APIs on the Python side will hide the passing of `dut.model` and hierarchical
+* Higher level APIs on the Python side will hide the fact we are calling through `dut.db` and 
+  the hierarchical
   references from the user, that will all be done in the background depending on which object
   they are acting on.
 * The data in the `DUT` struct will be organized to make the resolution of hierarchical
