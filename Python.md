@@ -1,1 +1,0 @@
-Add helpful guides for o2 Python contributors here.
