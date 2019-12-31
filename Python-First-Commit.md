@@ -1,12 +1,10 @@
 1. Create your Python source code at `o2/python/origen`.  Your Python file must import the `origen` module as so:
 
-
 ~~~python
 import origen
 ~~~
 
-
-2. If you need to use new Python dependencies, you must add them to the `o2/pyproject.toml` file under `[tool.poetry.dependencies]`.  For more info, see [this guide](https://python-poetry.org/docs/basic-usage/).
+2. If you need to use new Python dependencies, you must add them to the `o2/pyproject.toml` file under `[tool.poetry.dependencies]`.  After you add the new dependencies you must run `poetry update` from the `o2/example` directory.  For more info, see [this guide](https://python-poetry.org/docs/basic-usage/).
 
 ~~~toml
 [tool.poetry.dependencies]
@@ -32,7 +30,6 @@ def test_translator_ip_xact():
 ~~~
 
 4. Once you have written unit tests you must run `pytest` from the `o2/example` directory as so:
-
 
 ~~~shell
 info-rchitect@D10-brian:/mnt/c/o2/example$ poetry run pytest tests/translator_test.py
