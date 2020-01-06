@@ -18,7 +18,7 @@ lxml = "4.4.2"
 # Your new dependencies go here
 ~~~
 
-3. Create a unit test Python file at `o2/example/tests`.  The file name must end with `_test.py`.  It also must import the origen module, the unit test methods must start with `test_`, and one of example DUTs must be isntantiated as so:
+3. Create a unit test Python file at `o2/example/tests`.  The file name must end with `_test.py`.  It also must import the origen module, the unit test methods must start with `test`, and one of example DUTs must be isntantiated as so:
 
 ~~~python
 import origen
