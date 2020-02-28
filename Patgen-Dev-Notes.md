@@ -32,7 +32,7 @@ These are planning notes on how the patgen internals should be constructed, ther
     * A method should be available to request storage for a new stage. That should create a new `Vec<AstNode>` if none is available and return its index to the caller. The caller would be responsible for storing the ID of their allocated stage bank.
     * A method should be available to declare that a stage bank can be discarded.
     * Within each bank it will operate the same as `master_nodes` with `stage_nodes[n][0]` being the top-level node of the given stage.
-  * `active_temp_nodes: Vec<usize>` - For keeping track of which temp node banks are still reserved. If an existing bank is not listed in here then it can be cleared and re-used for the next stage.
+  * `active_temp_nodes: Vec<usize>` - For keeping track of which stage node banks are still reserved. If an existing bank is not listed in here then it can be cleared and re-used for another stage.
 
 ## Node Definitions and APIs
 
