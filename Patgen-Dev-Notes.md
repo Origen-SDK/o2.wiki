@@ -41,7 +41,7 @@ These are planning notes on how the patgen internals should be constructed, ther
   * `src/ast/reg.rs`
   * `src/ast/pin.rs`
   * `src/ast/tester.rs`
-  * `src/ast/v93k.rs`
+  * `src/ast/tester/v93k.rs`
   * `src/ast/jtag.rs`
 * There should generally be a 1:1 mapping between an API method and an AST node, e.g. `tester.cycle()` and `tester.wait()` should map to similarly named nodes in `src/ast/tester.rs`.
 * ATE-specific APIs should be similarly mapped, an API method like `tester.v93k.do_x()` should map to a `DoX` node in the `src/ast/v93k.rs` module.
@@ -49,5 +49,3 @@ These are planning notes on how the patgen internals should be constructed, ther
 ## Python Domain
 
 * Generally, APIs should be used to cross the Rust/Python boundary and not direct node creation. That said, if @coreyeng can or already does provides some macro-magic to expose all the AST structs and their constructors then so be it, though the AST node structure should really be Origen-internal private and not part of the public API.
-
-## API and App Coding-Style Comments
